@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - ShopKing</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <h1>ShopKing</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html" class="active">Products</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <button class="search-btn">🔍</button>
+                    <button class="cart-btn" id="cartBtn">🛒 <span id="cartCount" class="cart-count">0</span></button>
+                    <div id="authButtons" style="display: flex; gap: 10px;">
+                        <a href="login.html" class="btn btn-primary" style="padding: 8px 15px; font-size: 14px;">Login</a>
+                        <a href="register.html" class="btn btn-secondary" style="padding: 8px 15px; font-size: 14px;">Sign Up</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Our Products</h1>
+        <p>Browse our wide selection of quality products</p>
+    </div>
+
+    <div class="container">
+        <div class="products-section">
+            <!-- Sidebar Filters -->
+            <aside class="sidebar">
+                <div class="filter-group">
+                    <h3>Category</h3>
+                    <label><input type="checkbox" value="electronics"> Electronics</label>
+                    <label><input type="checkbox" value="fashion"> Fashion</label>
+                    <label><input type="checkbox" value="home"> Home</label>
+                    <label><input type="checkbox" value="sports"> Sports</label>
+                </div>
+
+                <div class="filter-group">
+                    <h3>Price Range</h3>
+                    <input type="range" min="0" max="1000" value="1000" id="priceRange">
+                    <p>Max: $<span id="priceValue">1000</span></p>
+                </div>
+
+                <div class="filter-group">
+                    <h3>Rating</h3>
+                    <label><input type="checkbox" value="5"> ⭐⭐⭐⭐⭐ 5 Stars</label>
+                    <label><input type="checkbox" value="4"> ⭐⭐⭐⭐ 4+ Stars</label>
+                    <label><input type="checkbox" value="3"> ⭐⭐⭐ 3+ Stars</label>
+                </div>
+
+                <button class="btn btn-secondary" onclick="resetFilters()">Reset Filters</button>
+            </aside>
+
+            <!-- Main Products Area -->
+            <main class="main-content">
+                <div class="products-header">
+                    <p>Showing <span id="productCount">0</span> products</p>
+                    <select id="sortBy" onchange="sortProducts()">
+                        <option value="default">Sort By</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name">Name: A to Z</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be loaded by JavaScript -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About ShopKing</h3>
+                    <p>Your trusted online shopping destination for quality products at great prices.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#">Facebook</a>
+                        <a href="#">Twitter</a>
+                        <a href="#">Instagram</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ShopKing. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="product-detail" id="productDetail">
+                <!-- Product details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

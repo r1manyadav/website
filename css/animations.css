@@ -1,0 +1,223 @@
+/* ===========================
+   ANIMATIONS
+   =========================== */
+
+/* Fade in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Slide up animation */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Slide in from left */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Slide in from right */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Scale animation */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Bounce animation */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Pulse animation */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(52, 152, 219, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(52, 152, 219, 0);
+    }
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+/* Glow animation */
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(52, 152, 219, 0.8);
+    }
+}
+
+/* Rotate animation */
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Hero section animation */
+.hero-section {
+    animation: slideUp 0.8s ease;
+}
+
+/* Product grid item animation */
+.products-grid .product-card {
+    animation: scaleIn 0.5s ease;
+    animation-fill-mode: both;
+}
+
+.products-grid .product-card:nth-child(1) { animation-delay: 0.1s; }
+.products-grid .product-card:nth-child(2) { animation-delay: 0.2s; }
+.products-grid .product-card:nth-child(3) { animation-delay: 0.3s; }
+.products-grid .product-card:nth-child(4) { animation-delay: 0.4s; }
+.products-grid .product-card:nth-child(5) { animation-delay: 0.5s; }
+.products-grid .product-card:nth-child(6) { animation-delay: 0.6s; }
+
+/* Category card animation */
+.categories .category-card {
+    animation: slideUp 0.6s ease;
+    animation-fill-mode: both;
+}
+
+.categories .category-card:nth-child(1) { animation-delay: 0.1s; }
+.categories .category-card:nth-child(2) { animation-delay: 0.2s; }
+.categories .category-card:nth-child(3) { animation-delay: 0.3s; }
+.categories .category-card:nth-child(4) { animation-delay: 0.4s; }
+
+/* Interactive hover effects */
+.product-card:hover .product-image {
+    transform: scale(1.1);
+}
+
+.product-image {
+    transition: transform 0.3s ease;
+}
+
+/* Price display animation */
+.price {
+    animation: slideInRight 0.4s ease;
+}
+
+/* Button animation on hover */
+.add-to-cart:hover {
+    animation: pulse 0.6s;
+}
+
+/* Modal animation */
+.modal {
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    animation: slideUp 0.3s ease;
+}
+
+/* Special offer animation */
+.special-offer-content {
+    animation: slideInLeft 0.5s ease;
+}
+
+.special-offer-image {
+    animation: slideInRight 0.5s ease;
+}
+
+/* Cart icon animation */
+.cart-icon:hover {
+    animation: bounce 0.6s;
+}
+
+/* Active state animation */
+.active {
+    animation: glow 1s infinite;
+}
+
+/* Transition utilities */
+.smooth-transition {
+    transition: all 0.3s ease;
+}
+
+.smooth-transition-slow {
+    transition: all 0.5s ease;
+}
+
+.smooth-transition-fast {
+    transition: all 0.15s ease;
+}
+
+/* Loading animation */
+@keyframes loading {
+    0% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0.6;
+    }
+}
+
+.loading {
+    animation: loading 1.5s ease infinite;
+}

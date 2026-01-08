@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OTP System Test</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        .test-section { margin: 20px 0; padding: 15px; background: #f9f9f9; border-left: 4px solid #0066cc; border-radius: 4px; }
+        button { background: #0066cc; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; margin: 5px; }
+        button:hover { background: #0052a3; }
+        input { padding: 8px; margin: 5px; border: 1px solid #ddd; border-radius: 4px; width: 200px; }
+        .output { background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 4px; font-family: monospace; white-space: pre-wrap; word-break: break-all; }
+        .success { color: #28a745; }
+        .error { color: #dc3545; }
+        .info { color: #0066cc; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 OTP System Test</h1>
+        
+        <div class="test-section">
+            <h3>Test 1: Generate OTP</h3>
+            <button onclick="testGenerateOTP()">Generate OTP</button>
+            <div id="output1" class="output"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>Test 2: Send OTP to Email</h3>
+            <input type="email" id="email" placeholder="john@example.com" value="john@example.com">
+            <button onclick="testSendOTP()">Send OTP to Email</button>
+            <div id="output2" class="output"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>Test 3: Verify OTP</h3>
+            <input type="text" id="otpInput" placeholder="Enter OTP (6 digits)" maxlength="6">
+            <button onclick="testVerifyOTP()">Verify OTP</button>
+            <div id="output3" class="output"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>Test 4: Check LocalStorage</h3>
+            <button onclick="checkStorage()">Check Storage</button>
+            <div id="output4" class="output"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>Test 5: Login Flow</h3>
+            <input type="email" id="loginEmail" placeholder="john@example.com" value="john@example.com">
+            <button onclick="testLoginFlow()">Test Complete Login</button>
+            <div id="output5" class="output"></div>
+        </div>
+    </div>
+
+    <script>
+        // Copy OTP System from auth.js
+        const OTPSystem = {
+            generateOTP: function() {
+                return Math.floor(100000 + Math.random() * 900000).toString();
+            },
+            sendOTP: function(emailOrPhone, isEmail = true) {
+                const otp = this.generateOTP();
+                const otpData = JSON.parse(localStorage.getItem('shopkingOTPs')) || {};
+                otpData[emailOrPhone] = {
+                    code: otp,
+                    expiresAt: Date.now() + 5 * 60 * 1000,
+                    verified: false
+                };
+                localStorage.setItem('shopkingOTPs', JSON.stringify(otpData));
+                console.log(`📧 OTP for ${emailOrPhone}: ${otp}`);
+                return otp;
+            },
+            verifyOTP: function(emailOrPhone, inputOTP) {
+                const otpData = JSON.parse(localStorage.getItem('shopkingOTPs')) || {};
+                const storedData = otpData[emailOrPhone];
+                if (!storedData) {
+                    return { success: false, message: 'OTP not found. Please request a new OTP.' };
+                }
+                if (Date.now() > storedData.expiresAt) {
+                    delete otpData[emailOrPhone];
+                    localStorage.setItem('shopkingOTPs', JSON.stringify(otpData));
+                    return { success: false, message: 'OTP expired. Please request a new OTP.' };
+                }
+                if (storedData.code !== inputOTP) {
+                    return { success: false, message: 'Invalid OTP. Please try again.' };
+                }
+                storedData.verified = true;
+                otpData[emailOrPhone] = storedData;
+                localStorage.setItem('shopkingOTPs', JSON.stringify(otpData));
+                return { success: true, message: 'OTP verified successfully!' };
+            }
+        };
+
+        let generatedOTP = null;
+        let testEmail = null;
+
+        function testGenerateOTP() {
+            const otp = OTPSystem.generateOTP();
+            generatedOTP = otp;
+            document.getElementById('output1').innerHTML = `<span class="success">✅ Generated OTP: <strong>${otp}</strong></span>`;
+        }
+
+        function testSendOTP() {
+            const email = document.getElementById('email').value;
+            if (!email) {
+                document.getElementById('output2').innerHTML = `<span class="error">❌ Please enter an email</span>`;
+                return;
+            }
+            testEmail = email;
+            const otp = OTPSystem.sendOTP(email);
+            generatedOTP = otp;
+            document.getElementById('output2').innerHTML = `<span class="success">✅ OTP sent to ${email}\n📱 Your OTP: <strong>${otp}</strong>\n💾 Stored in localStorage</span>`;
+        }
+
+        function testVerifyOTP() {
+            if (!testEmail) {
+                document.getElementById('output3').innerHTML = `<span class="error">❌ Please send OTP first (Test 2)</span>`;
+                return;
+            }
+            const inputOTP = document.getElementById('otpInput').value;
+            if (!inputOTP) {
+                document.getElementById('output3').innerHTML = `<span class="error">❌ Please enter OTP</span>`;
+                return;
+            }
+            const result = OTPSystem.verifyOTP(testEmail, inputOTP);
+            if (result.success) {
+                document.getElementById('output3').innerHTML = `<span class="success">✅ ${result.message}\n🔓 OTP verified successfully!</span>`;
+            } else {
+                document.getElementById('output3').innerHTML = `<span class="error">❌ ${result.message}</span>`;
+            }
+        }
+
+        function checkStorage() {
+            const users = JSON.parse(localStorage.getItem('shopkingUsers')) || [];
+            const otps = JSON.parse(localStorage.getItem('shopkingOTPs')) || {};
+            let output = '<span class="info">📦 LocalStorage Contents:\n\n';
+            output += `👥 Users (${users.length}):\n`;
+            users.forEach(u => {
+                output += `  - ${u.firstName} ${u.lastName} (${u.email}, ${u.phone})\n`;
+            });
+            output += `\n🔑 Stored OTPs:\n`;
+            Object.keys(otps).forEach(key => {
+                output += `  - ${key}: expires in ${Math.round((otps[key].expiresAt - Date.now()) / 1000)}s\n`;
+            });
+            output += '</span>';
+            document.getElementById('output4').innerHTML = output;
+        }
+
+        function testLoginFlow() {
+            const email = document.getElementById('loginEmail').value;
+            if (!email) {
+                document.getElementById('output5').innerHTML = `<span class="error">❌ Please enter email</span>`;
+                return;
+            }
+
+            let output = '<span class="info">📝 Login Flow Test:\n\n';
+            
+            // Step 1: Send OTP
+            const otp = OTPSystem.sendOTP(email);
+            output += `1️⃣ OTP Sent to ${email}\n`;
+            output += `   Generated: ${otp}\n\n`;
+
+            // Step 2: Verify OTP
+            const verifyResult = OTPSystem.verifyOTP(email, otp);
+            if (verifyResult.success) {
+                output += `2️⃣ OTP Verified: <span class="success">✅ ${verifyResult.message}</span>\n\n`;
+                output += `🎉 Login would proceed successfully!\n`;
+                output += `✅ Session would be created</span>`;
+                document.getElementById('output5').innerHTML = output;
+            } else {
+                output += `2️⃣ OTP Verification Failed: <span class="error">❌ ${verifyResult.message}</span>\n</span>`;
+                document.getElementById('output5').innerHTML = output;
+            }
+        }
+
+        // Initialize on load
+        window.addEventListener('load', function() {
+            console.log('✅ OTP Test Page Loaded');
+            console.log('Demo Users Available:');
+            console.log('  - john@example.com / 9876543210');
+            console.log('  - jane@example.com / 9876543211');
+        });
+    </script>
+</body>
+</html>
